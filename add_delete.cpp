@@ -54,3 +54,39 @@ static int findIndexById(const vector<Student>& students, int id) {
     }
     return -1;
 }
+
+void addStudent(vector<Student>& students) {
+    const double MIN_GRADE = 5.0;
+    const double MAX_GRADE = 10.0;
+
+    Student s;
+
+    cout << "\n--- Shto student ---\n";
+
+    while (true) {
+        if (!readInt("ID: ", s.id)) return;
+
+        if (s.id <= 0) {
+            cout << "ID duhet te jete numer pozitiv.\n";
+        } else if (findIndexById(students, s.id) != -1) {
+            cout << "Ekziston nje student me kete ID. Provoni nje tjeter.\n";
+        } else {
+            break;
+        }
+    }
+
+    if (!readText("Emri: ", s.name)) return;
+    if (!readText("Mbiemri: ", s.surname)) return;
+
+    while (true) {
+        if (!readDouble("Nota (5-10): ", s.grade)) return;
+
+        if (s.grade >= MIN_GRADE && s.grade <= MAX_GRADE) {
+            break;
+        }
+        cout << "Nota duhet te jete nga 5 deri ne 10.\n";
+    }
+
+    students.push_back(s);
+    cout << "Studenti u shtua me sukses.\n";
+}
