@@ -36,7 +36,7 @@ void searchStudent(const vector<Student>& students) {
     }
 
     string choice;
-    if (!readLine("Kerko sipas (1 = ID, 2 = Emri): ", choice)) return;
+   if (!readLine("Kerko sipas (1 = ID, 2 = Emri, 3 = Mbiemri): ", choice)) return;
 
     bool found = false;
 
