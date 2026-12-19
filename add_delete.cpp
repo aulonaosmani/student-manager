@@ -90,3 +90,25 @@ void addStudent(vector<Student>& students) {
     students.push_back(s);
     cout << "Studenti u shtua me sukses.\n";
 }
+
+void deleteStudent(vector<Student>& students) {
+    cout << "\n--- Fshi student ---\n";
+
+    if (students.empty()) {
+        cout << "Nuk ka studente ne liste.\n";
+        return;
+    }
+
+    int id;
+    if (!readInt("ID e studentit qe doni ta fshini: ", id)) return;
+
+    int index = findIndexById(students, id);
+    if (index == -1) {
+        cout << "Studenti me ID " << id << " nuk u gjet.\n";
+        return;
+    }
+
+    cout << "Studenti " << students[index].name << " "
+         << students[index].surname << " u fshi me sukses.\n";
+    students.erase(students.begin() + index);
+}
